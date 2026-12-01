@@ -13,8 +13,10 @@ The `ctgpdx` sensor provides the latest [CTGP Deluxe](https://www.ctgpdx.com/) v
 
 <div align="center">
 
+<!-- ha-marketplace:exclude-start -->
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/FaserF)&nbsp;&nbsp;
 [![PayPal](https://img.shields.io/badge/Donate%20via-PayPal-%2300457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/FaserF)
+<!-- ha-marketplace:exclude-end -->
 
 </div>
 
@@ -37,14 +39,15 @@ The `ctgpdx` sensor provides the latest [CTGP Deluxe](https://www.ctgpdx.com/) v
 - **Release Date**: Displays when the latest version was released.
 - **Update Notifications**: Use automations to get alerted on new releases.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation 🛠️
 
-### 1. Using HACS (Recommended)
+### 1. Using Home Assistant Marketplace (fka HACS) (Recommended)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-ctgpdx/latest/ctgpdx.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-ctgpdx/releases)
 
-This integration can be added to HACS as a **Custom Repository**.
+This integration can be added to Home Assistant Marketplace (fka HACS) as a **Custom Repository**.
 
-1.  Open HACS.
+1.  Open Home Assistant Marketplace (fka HACS).
 2.  Click on the 3 dots in the top right corner -> **Custom repositories**.
 3.  Add `https://github.com/FaserF/ha-ctgpdx` and select category **Integration**.
 4.  Click **Download**.
@@ -56,6 +59,7 @@ This integration can be added to HACS as a **Custom Repository**.
 1.  Download the latest [Release](https://github.com/FaserF/ha-ctgpdx/releases/latest).
 2.  Extract the ZIP file.
 3.  Copy the `ctgpdx` folder to `<config>/custom_components/`.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration ⚙️
 
