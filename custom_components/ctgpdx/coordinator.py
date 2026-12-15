@@ -17,6 +17,7 @@ from homeassistant.helpers.issue_registry import (
 from homeassistant.helpers.update_coordinator import (
     DataUpdateCoordinator,
     UpdateFailed,
+    UpdateFailedUnreachable,
 )
 
 from .const import (
@@ -53,7 +54,7 @@ class CtgpdxUpdateCoordinator(DataUpdateCoordinator[dict[str, str]]):
                 html = await response.text()
         except ClientError as err:
             await self._async_handle_failure()
-            raise UpdateFailed(
+            raise UpdateFailedUnreachable(
                 f"Error communicating with CTGP-DX server: {err}"
             ) from err
         except Exception as err:
