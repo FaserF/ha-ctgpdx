@@ -29,8 +29,8 @@ The `ctgpdx` sensor provides the latest [CTGP Deluxe](https://www.ctgpdx.com/) v
 | **Trade Republic (Zinsen & kostenlose ETF-Sparpläne)** | Kompatibel mit Home Assistant Depot- & Cashflow-Sensoren | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/tr) |
 | **Finanzfluss Copilot Dashboard** | Automatische Konto-, Depot- & Freistellungsauftrag-Synchronisation | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/finanzfluss) |
 
-
 ---
+
 ## Features ✨
 
 - **Latest Version**: Tracks the current version of CTGP Deluxe.
@@ -39,14 +39,16 @@ The `ctgpdx` sensor provides the latest [CTGP Deluxe](https://www.ctgpdx.com/) v
 - **Release Date**: Displays when the latest version was released.
 - **Update Notifications**: Use automations to get alerted on new releases.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation 🛠️
 
-### 1. Using HACS (Recommended)
+### 1. Using Home Assistant Marketplace (fka HACS) (Recommended)
+
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-ctgpdx/latest/ctgpdx.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-ctgpdx/releases)
 
-This integration can be added to HACS as a **Custom Repository**.
+This integration can be added to Home Assistant Marketplace (fka HACS) as a **Custom Repository**.
 
-1.  Open HACS.
+1.  Open Home Assistant Marketplace (fka HACS).
 2.  Click on the 3 dots in the top right corner -> **Custom repositories**.
 3.  Add `https://github.com/FaserF/ha-ctgpdx` and select category **Integration**.
 4.  Click **Download**.
@@ -58,6 +60,7 @@ This integration can be added to HACS as a **Custom Repository**.
 1.  Download the latest [Release](https://github.com/FaserF/ha-ctgpdx/releases/latest).
 2.  Extract the ZIP file.
 3.  Copy the `ctgpdx` folder to `<config>/custom_components/`.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration ⚙️
 
@@ -68,6 +71,7 @@ This integration can be added to HACS as a **Custom Repository**.
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ctgpdx)
 
 ### Configuration Variables
+
 None needed.
 
 ## Sensors 📊
@@ -79,7 +83,6 @@ After installation, the suivant sensors will be available:
 | `sensor.ctgp_dx_latest_version` | CTGP-DX Latest Version | `mdi:nintendo-switch` | The current version number (includes Release Date as attribute) |
 | `sensor.ctgp_dx_download_size` | CTGP-DX Download Size | `mdi:download-network` | Size of the ZIP file (Disabled by default) |
 | `sensor.ctgp_dx_unpacked_size` | CTGP-DX Unpacked Size | `mdi:folder-zip` | Space needed on SD card (Disabled by default) |
-
 
 ## Automations 🤖
 
@@ -115,6 +118,7 @@ This automation sends a notification to your phone whenever a new version is det
           clickAction: "{{ state_attr('sensor.ctgp_dx_latest_version', 'data_provided_by') }}"
   mode: single
 ```
+
 </details>
 
 <details>
@@ -136,6 +140,7 @@ Get notified only if the download size is greater than 2 GB.
         title: 'Huge Update Detected'
         message: 'A large CTGP-DX update ({{ states("sensor.ctgp_dx_download_size") }}) is out! Make sure your SD card has space.'
 ```
+
 </details>
 
 <details>
@@ -158,6 +163,7 @@ Announce the update via Alexa or Google Home.
       data:
         message: "Attention! A new version of CTGP Deluxe, version {{ states('sensor.ctgp_dx_latest_version') }}, has just been released."
 ```
+
 </details>
 
 <details>
@@ -177,9 +183,11 @@ card:
     - entity: sensor.ctgp_dx_latest_version
       name: "Latest Mod Version"
 ```
+
 </details>
 
 ## Bug reporting
+
 Open an issue over at [GitHub issues](https://github.com/FaserF/ha-ctgpdx/issues). Please prefer sending over a log with debugging enabled.
 
 To enable debugging enter the following in your `configuration.yaml`:
@@ -191,4 +199,5 @@ logger:
 ```
 
 ## Thanks to
+
 The data is scraped from the official [ctgpdx.com](https://www.ctgpdx.com/download) website. All credits for the mod go to the CTGP Deluxe Team!

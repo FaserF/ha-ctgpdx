@@ -7,17 +7,19 @@ from .coordinator import CtgpdxUpdateCoordinator
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up CTGP-DX from a config entry."""
-    coordinator = CtgpdxUpdateCoordinator(hass)
-
-    # Fetch initial data so we have it when the sensor is set up
-
-    await coordinator.async_config_entry_first_refresh()
+    coordinator = CtgpdxUpdateCoordinator(hass, entry)
 
     # Store the coordinator object
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
 
     # Set up the platforms
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    entry.async_create_background_task(
+        hass,
+        coordinator.async_refresh(),
+        f"{DOMAIN}_first_refresh_{entry.entry_id}",
+    )
 
     return True
 
